@@ -843,6 +843,18 @@
       transform: scale(1.05);
     }
 
+    .mini-pill.used-elsewhere {
+      opacity: 0.34;
+      cursor: not-allowed;
+      text-decoration: line-through;
+      filter: grayscale(35%);
+    }
+
+    .mini-pill.used-elsewhere:hover {
+      opacity: 0.34;
+      transform: none;
+    }
+
     .recorder-box {
       margin-top: 14px;
       padding: 16px;
@@ -1290,7 +1302,7 @@
         <!-- Right Script & Recorder -->
         <div class="card">
           <h2 class="section-title">🎤 英語介紹小抄與錄音室</h2>
-          <p class="section-sub">先輸入英文名字、挑選 3 個句子顏色並按「聽示範」練習，準備好就按下「開始錄音」！</p>
+          <p class="section-sub">先輸入英文名字、挑選 3 個「不重複」的句子顏色並按「聽示範」練習，準備好就按下「開始錄音」！</p>
 
           <!-- Opening Line -->
           <div class="script-line">
@@ -2242,16 +2254,18 @@
        ========================================================================== */
     function syncQAColorsFromTree() {
       const used = getUsedTargetColors();
-      if (used.length >= 3 && !state.qaInitializedFromTree) {
-        state.qaColors = [used[0], used[1], used[2]];
-        state.qaInitializedFromTree = true;
-      } else if (used.length > 0 && !state.qaInitializedFromTree) {
-        const defaults = ['red', 'yellow', 'blue'];
-        state.qaColors = [
-          used[0] || defaults[0],
-          used[1] || defaults[1],
-          used[2] || defaults[2]
-        ];
+      if (!state.qaInitializedFromTree) {
+        const picked = [];
+        used.forEach(c => {
+          if (picked.length < 3 && !picked.includes(c)) picked.push(c);
+        });
+        TARGET_COLORS.forEach(tc => {
+          if (picked.length < 3 && !picked.includes(tc.id)) picked.push(tc.id);
+        });
+        state.qaColors = picked;
+        if (used.length >= 3) {
+          state.qaInitializedFromTree = true;
+        }
       }
     }
 
@@ -2287,12 +2301,21 @@
 
         const picker = row.querySelector(`#picker-${rowIdx}`);
         TARGET_COLORS.forEach(tc => {
+          const isSelected = tc.id === selectedId;
+          const usedByOther = state.qaColors.some((cid, idx) => idx !== rowIdx && cid === tc.id);
           const pill = document.createElement('button');
-          pill.className = 'mini-pill' + (tc.id === selectedId ? ' selected' : '');
+          pill.className = 'mini-pill'
+            + (isSelected ? ' selected' : '')
+            + (usedByOther ? ' used-elsewhere' : '');
           pill.style.backgroundColor = tc.hex;
           pill.style.color = tc.text;
-          pill.textContent = tc.en;
+          pill.textContent = usedByOther ? `${tc.en} (已選)` : tc.en;
+          pill.setAttribute('aria-disabled', usedByOther ? 'true' : 'false');
           pill.addEventListener('click', () => {
+            if (usedByOther) {
+              showToast(`⚠️ 「${tc.en}」已經在其他句子選過囉！三句要選不同的顏色！`);
+              return;
+            }
             state.qaColors[rowIdx] = tc.id;
             renderQARows();
             speakText(`It's ${tc.en}.`);
