@@ -243,6 +243,22 @@
       transform: translateY(-2px);
     }
 
+    .step-btn.locked {
+      background: #EFECE4;
+      color: #7A7A7A;
+      opacity: 0.72;
+      box-shadow: none;
+    }
+
+    .step-btn.locked:hover {
+      transform: none;
+    }
+
+    .step-lock {
+      font-size: 0.88rem;
+      margin-left: 2px;
+    }
+
     .step-num {
       display: inline-flex;
       align-items: center;
@@ -416,6 +432,63 @@
       align-items: center;
       justify-content: center;
       font-size: 0.95rem;
+    }
+
+    .color-card.speaking {
+      box-shadow: 0 0 0 4px var(--yellow), var(--shadow);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .color-card.completed .speak-badge {
+      background: #E8F5E9;
+      border-color: var(--green);
+    }
+
+    .mix-listen-btn.speaking {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .mix-listen-btn.completed {
+      background: #E8F5E9;
+      border-color: var(--green);
+      color: #1B5E20;
+    }
+
+    .step1-progress-box {
+      background: #FFFDF7;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step1-progress-title {
+      font-size: 1rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+
+    .progress-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .progress-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      background: #F2F0E8;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .progress-chip.done {
+      background: #E8F5E9;
+      border-color: var(--green);
+      color: #1B5E20;
     }
 
     /* Mixing Lab */
@@ -810,6 +883,43 @@
       border-radius: 999px;
     }
 
+    .format-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .format-badge.fallback {
+      background: #FFF3E0;
+      color: #E65100;
+    }
+
+    .video-preview-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+    }
+
+    .video-preview-box video {
+      width: 100%;
+      max-width: 720px;
+      display: block;
+      margin: 8px auto 0;
+      border-radius: 10px;
+      border: 2.5px solid var(--ink);
+      background: #000;
+    }
+
     /* ==========================================================================
        7. STEP 4: EXPORT & GOOGLE CLASSROOM GUIDE
        ========================================================================== */
@@ -978,14 +1088,14 @@
       <button class="step-btn active" data-step="1" onclick="goToStep(1)">
         <span class="step-num">1</span> 色彩實驗室
       </button>
-      <button class="step-btn" data-step="2" onclick="goToStep(2)">
-        <span class="step-num">2</span> 畫出聖誕樹
+      <button class="step-btn locked" data-step="2" onclick="goToStep(2)">
+        <span class="step-num">2</span> 畫出聖誕樹 <span class="step-lock" id="lock-step-2">🔒</span>
       </button>
-      <button class="step-btn" data-step="3" onclick="goToStep(3)">
-        <span class="step-num">3</span> 英語錄音室
+      <button class="step-btn locked" data-step="3" onclick="goToStep(3)">
+        <span class="step-num">3</span> 英語錄音室 <span class="step-lock" id="lock-step-3">🔒</span>
       </button>
-      <button class="step-btn" data-step="4" onclick="goToStep(4)">
-        <span class="step-num">4</span> 下載交作業
+      <button class="step-btn locked" data-step="4" onclick="goToStep(4)">
+        <span class="step-num">4</span> 下載交作業 <span class="step-lock" id="lock-step-4">🔒</span>
       </button>
     </nav>
 
@@ -1011,7 +1121,7 @@
               <span class="mix-op">=</span>
               <button class="mix-result" id="mix-0" onclick="revealMix(0, 'green')">點我變色 ❓</button>
             </div>
-            <button class="btn btn-sm" onclick="speakText('What color is it? It\'s green!')">🔊 聽句子</button>
+            <button class="btn btn-sm mix-listen-btn" id="mix-listen-0" onclick="listenMixSentence(0, 'What color is it? It\'s green!')">🔊 聽句子</button>
           </div>
 
           <div class="mix-row">
@@ -1022,7 +1132,7 @@
               <span class="mix-op">=</span>
               <button class="mix-result" id="mix-1" onclick="revealMix(1, 'purple')">點我變色 ❓</button>
             </div>
-            <button class="btn btn-sm" onclick="speakText('What color is it? It\'s purple!')">🔊 聽句子</button>
+            <button class="btn btn-sm mix-listen-btn" id="mix-listen-1" onclick="listenMixSentence(1, 'What color is it? It\'s purple!')">🔊 聽句子</button>
           </div>
 
           <div class="mix-row">
@@ -1033,14 +1143,23 @@
               <span class="mix-op">=</span>
               <button class="mix-result" id="mix-2" onclick="revealMix(2, 'pink')">點我變色 ❓</button>
             </div>
-            <button class="btn btn-sm" onclick="speakText('What color is it? It\'s pink!')">🔊 聽句子</button>
+            <button class="btn btn-sm mix-listen-btn" id="mix-listen-2" onclick="listenMixSentence(2, 'What color is it? It\'s pink!')">🔊 聽句子</button>
           </div>
+        </div>
+      </div>
+
+      <div class="step1-progress-box" id="step1-progress-box">
+        <div class="step1-progress-title" id="step1-progress-title">🎯 色彩實驗室闖關進度（請點選並聽完所有按鈕即可解鎖下一步）：</div>
+        <div class="progress-chip-row">
+          <span class="progress-chip" id="chip-flashcards">⬜ 顏色單字卡發音 (0/6)</span>
+          <span class="progress-chip" id="chip-mix-reveal">⬜ 魔法變色實驗 (0/3)</span>
+          <span class="progress-chip" id="chip-mix-listen">⬜ 聽完變色句子 (0/3)</span>
         </div>
       </div>
 
       <div class="step-footer">
         <div></div>
-        <button class="btn btn-primary" onclick="goToStep(2)">下一步：畫出聖誕樹 ➔</button>
+        <button class="btn btn-primary" id="btn-step1-next" onclick="goToStep(2)" disabled>🔒 請先完成並聽完所有按鈕 (0/12)</button>
       </div>
     </section>
 
@@ -1103,7 +1222,7 @@
 
       <div class="step-footer">
         <button class="btn" onclick="goToStep(1)">⬅ 上一步：色彩實驗室</button>
-        <button class="btn btn-primary" onclick="goToStep(3)">下一步：英語錄音室 ➔</button>
+        <button class="btn btn-primary" id="btn-step2-next" onclick="goToStep(3)" disabled>🔒 完成左側兩項挑戰檢核即可下一步</button>
       </div>
     </section>
 
@@ -1140,7 +1259,8 @@
 
           <!-- Voice Recorder -->
           <div class="recorder-box">
-            <div style="font-weight:900;font-size:1.05rem;margin-bottom:10px;">🔴 錄製我的有聲畫卡（最長 30 秒）</div>
+            <div style="font-weight:900;font-size:1.05rem;margin-bottom:8px;">🔴 錄製我的有聲畫卡（最長 30 秒）</div>
+            <div id="video-format-badge" class="format-badge">🔍 正在偵測瀏覽器支援的影片格式...</div>
             <div class="recorder-controls">
               <button class="btn btn-red" id="btn-start-rec" onclick="startRecording()">🎙️ 開始錄音</button>
               <button class="btn" id="btn-stop-rec" onclick="stopRecording()" disabled>⏹️ 停止錄音</button>
@@ -1153,8 +1273,12 @@
             </div>
 
             <div id="rec-status" class="status-banner"></div>
+            <div id="video-playback-wrap" class="video-preview-box" style="display:none;">
+              <div style="font-weight:900;font-size:0.95rem;">🎬 即時預覽有聲畫卡影片（下載前請先播放確認有畫面、有聲音）：</div>
+              <video id="studio-video-player" controls playsinline></video>
+            </div>
             <div id="audio-playback-wrap" style="display:none;">
-              <div style="font-weight:800;font-size:0.9rem;margin-top:8px;">🎧 聽聽看剛剛的錄音：</div>
+              <div style="font-weight:800;font-size:0.9rem;margin-top:8px;">🎧 純語音備份播放：</div>
               <audio id="audio-player" controls></audio>
             </div>
           </div>
@@ -1176,12 +1300,16 @@
         <p class="section-sub">這是你的專屬「蒙德里安聖誕樹英語畫卡」，請選擇下方按鈕下載檔案！</p>
 
         <div class="export-preview-wrap">
+          <div id="export-video-wrap" style="display:none;margin-bottom:14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:8px;">🎬 我的有聲畫卡影片預覽（點播放鍵確認）</div>
+            <video id="export-video-player" controls playsinline style="width:100%;max-width:820px;border:3px solid #1A1A1A;border-radius:10px;background:#000;"></video>
+          </div>
           <img id="export-preview-img" class="export-preview-img" alt="蒙德里安聖誕樹作品圖卡預覽" />
         </div>
 
         <div class="download-grid">
           <button class="btn btn-purple download-card-btn" id="btn-dl-video" onclick="downloadVideo()" disabled>
-            <span style="font-size:1.15rem;">🎬 下載有聲畫卡影片</span>
+            <span id="dl-video-title" style="font-size:1.15rem;">🎬 下載有聲畫卡影片</span>
             <small id="dl-video-sub">請先在第 3 步錄音即可解鎖！</small>
           </button>
 
@@ -1298,6 +1426,12 @@
       blockColors: TREE_BLOCKS.map(() => 'white'),
       qaColors: ['red', 'yellow', 'blue'],
       qaInitializedFromTree: false,
+      step1Done: {
+        flashcards: new Set(),
+        mixReveals: new Set(),
+        mixSentences: new Set()
+      },
+      step2Pass: false,
       isRecording: false,
       recSeconds: 0,
       recTimerId: null,
@@ -1305,12 +1439,73 @@
       audioBlob: null,
       audioUrl: null,
       videoBlob: null,
-      videoExt: 'webm',
+      videoUrl: null,
+      videoExt: 'mp4',
+      videoMimeType: '',
       audioExt: 'webm',
       mediaStream: null,
       audioRecorder: null,
-      videoRecorder: null
+      videoRecorder: null,
+      recAudioCtx: null,
+      analyser: null,
+      audioDataArray: null
     };
+
+    // Gentle falling snowflakes for continuous canvas animation during video recording
+    const SNOWFLAKES = Array.from({ length: 26 }, (_, i) => ({
+      x: (i * 53 + 29) % 1280,
+      y: (i * 89 + 17) % 720,
+      r: 3 + (i % 4) * 1.6,
+      speed: 24 + (i % 5) * 10,
+      drift: (i % 2 === 0 ? 1 : -1) * (10 + (i % 3) * 6)
+    }));
+
+    const PREFERRED_VIDEO_MIMES = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4;codecs=avc1.4D401E,mp4a.40.2',
+      'video/mp4;codecs=avc1,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+
+    function detectBestVideoFormat() {
+      if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+        return { mime: '', ext: 'webm', isMp4: false };
+      }
+      const matched = PREFERRED_VIDEO_MIMES.find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const isMp4 = matched.includes('mp4');
+      return {
+        mime: matched,
+        ext: isMp4 ? 'mp4' : 'webm',
+        isMp4
+      };
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return '0 KB';
+      if (bytes >= 1024 * 1024) {
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function initVideoFormatBadge() {
+      const badge = document.getElementById('video-format-badge');
+      if (!badge) return;
+      const fmt = detectBestVideoFormat();
+      state.videoMimeType = fmt.mime;
+      state.videoExt = fmt.ext;
+
+      if (fmt.isMp4) {
+        badge.className = 'format-badge';
+        badge.textContent = '✅ 目前將輸出：MP4 影片（手機／LINE／Classroom 可直接播放）';
+      } else {
+        badge.className = 'format-badge fallback';
+        badge.textContent = 'ℹ️ 目前將輸出：WebM 影片（此瀏覽器不支援直接錄製 MP4，Classroom 仍可直接播放）';
+      }
+    }
 
     // Starter gentle Mondrian accents so the tree looks inviting immediately
     state.blockColors[0] = 'yellow';
@@ -1554,9 +1749,40 @@
     /* ==========================================================================
        2. SPEECH SYNTHESIS (WEB SPEECH API) & TOAST
        ========================================================================== */
-    function speakText(text) {
+    let activeSpeechToken = 0;
+    let activeSpeechFallback = null;
+    let activeSpeechCancelCb = null;
+
+    function speakText(text, onComplete = null, onCancel = null) {
+      // Cancel any previous unfinished playback and reset its UI state
+      activeSpeechToken += 1;
+      const myToken = activeSpeechToken;
+      clearTimeout(activeSpeechFallback);
+      if (activeSpeechCancelCb) {
+        const prevCancel = activeSpeechCancelCb;
+        activeSpeechCancelCb = null;
+        prevCancel();
+      }
+      activeSpeechCancelCb = onCancel;
+
+      let finished = false;
+      const finishOnce = () => {
+        if (finished || myToken !== activeSpeechToken) return;
+        finished = true;
+        clearTimeout(activeSpeechFallback);
+        activeSpeechCancelCb = null;
+        setMusicDucked(false);
+        if (typeof onComplete === 'function') onComplete();
+      };
+
+      // Safety fallback timeout in case browser TTS is silent or never fires onend
+      const fallbackMs = Math.max(2200, Math.min(4500, text.length * 105));
+
       try {
-        if (!('speechSynthesis' in window)) return;
+        if (!('speechSynthesis' in window)) {
+          activeSpeechFallback = setTimeout(finishOnce, 1200);
+          return;
+        }
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
@@ -1564,13 +1790,95 @@
         utter.pitch = 1.05;
         // Gently lower Christmas BGM while English pronunciation speaks
         utter.onstart = () => setMusicDucked(true);
-        utter.onend = () => setMusicDucked(false);
-        utter.onerror = () => setMusicDucked(false);
+        utter.onend = () => finishOnce();
+        utter.onerror = (ev) => {
+          setMusicDucked(false);
+          // Only auto-complete if it wasn't intentionally interrupted by clicking another button
+          if (ev && ev.error !== 'interrupted' && ev.error !== 'canceled') {
+            finishOnce();
+          }
+        };
+        activeSpeechFallback = setTimeout(finishOnce, fallbackMs);
         window.speechSynthesis.speak(utter);
       } catch (err) {
         setMusicDucked(false);
         console.warn('Speech synthesis unavailable:', err);
+        activeSpeechFallback = setTimeout(finishOnce, 1200);
       }
+    }
+
+    function isStep1Complete() {
+      return (
+        state.step1Done.flashcards.size === TARGET_COLORS.length &&
+        state.step1Done.mixReveals.size === 3 &&
+        state.step1Done.mixSentences.size === 3
+      );
+    }
+
+    function isStep2Complete() {
+      return state.step2Pass;
+    }
+
+    function updateStepLocks() {
+      const s1Ok = isStep1Complete();
+      const s2Ok = s1Ok && isStep2Complete();
+
+      const lockMap = {
+        2: !s1Ok,
+        3: !s2Ok,
+        4: !s2Ok
+      };
+
+      [2, 3, 4].forEach(num => {
+        const locked = lockMap[num];
+        const navBtn = document.querySelector(`.step-btn[data-step="${num}"]`);
+        const lockIcon = document.getElementById(`lock-step-${num}`);
+        if (navBtn) navBtn.classList.toggle('locked', locked);
+        if (lockIcon) lockIcon.style.display = locked ? 'inline' : 'none';
+      });
+    }
+
+    function updateStep1Progress() {
+      const fCount = state.step1Done.flashcards.size;
+      const rCount = state.step1Done.mixReveals.size;
+      const sCount = state.step1Done.mixSentences.size;
+      const total = fCount + rCount + sCount;
+      const allDone = isStep1Complete();
+
+      const chipF = document.getElementById('chip-flashcards');
+      const chipR = document.getElementById('chip-mix-reveal');
+      const chipS = document.getElementById('chip-mix-listen');
+      const titleEl = document.getElementById('step1-progress-title');
+      const nextBtn = document.getElementById('btn-step1-next');
+
+      if (chipF) {
+        const ok = fCount === TARGET_COLORS.length;
+        chipF.classList.toggle('done', ok);
+        chipF.textContent = `${ok ? '✅' : '⬜'} 顏色單字卡發音 (${fCount}/${TARGET_COLORS.length})`;
+      }
+      if (chipR) {
+        const ok = rCount === 3;
+        chipR.classList.toggle('done', ok);
+        chipR.textContent = `${ok ? '✅' : '⬜'} 魔法變色實驗 (${rCount}/3)`;
+      }
+      if (chipS) {
+        const ok = sCount === 3;
+        chipS.classList.toggle('done', ok);
+        chipS.textContent = `${ok ? '✅' : '⬜'} 聽完變色句子 (${sCount}/3)`;
+      }
+      if (titleEl) {
+        titleEl.textContent = allDone
+          ? '🎉 太棒了！色彩實驗室全部聽完過關，可以開始畫聖誕樹囉！'
+          : '🎯 色彩實驗室闖關進度（請點選並聽完所有按鈕即可解鎖下一步）：';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !allDone;
+        nextBtn.textContent = allDone
+          ? '下一步：畫出聖誕樹 ➔'
+          : `🔒 請先完成並聽完所有按鈕 (${total}/12)`;
+      }
+
+      updateStepLocks();
     }
 
     let toastTimer = null;
@@ -1588,6 +1896,14 @@
     function goToStep(stepNum) {
       if (state.isRecording) {
         showToast('請先按「停止錄音」再切換步驟喔！');
+        return;
+      }
+      if (stepNum >= 2 && !isStep1Complete()) {
+        showToast('🔒 請先在「第 1 步：色彩實驗室」點選並聽完所有按鈕喔！');
+        return;
+      }
+      if (stepNum >= 3 && !isStep2Complete()) {
+        showToast('🔒 請先完成「第 2 步：蒙德里安挑戰檢核」兩項打勾喔！');
         return;
       }
       state.currentStep = stepNum;
@@ -1622,6 +1938,7 @@
       TARGET_COLORS.forEach(c => {
         const card = document.createElement('button');
         card.className = 'color-card';
+        card.id = `flashcard-${c.id}`;
         card.style.backgroundColor = c.hex;
         card.style.color = c.text;
         card.innerHTML = `
@@ -1633,10 +1950,37 @@
           card.classList.remove('bounce');
           void card.offsetWidth;
           card.classList.add('bounce');
-          speakText(`${c.en}. It's ${c.en}!`);
+          card.classList.add('speaking');
+          const badge = card.querySelector('.speak-badge');
+          if (badge && !state.step1Done.flashcards.has(c.id)) {
+            badge.textContent = '⏳';
+          }
+
+          speakText(
+            `${c.en}. It's ${c.en}!`,
+            () => {
+              card.classList.remove('speaking');
+              const isNew = !state.step1Done.flashcards.has(c.id);
+              state.step1Done.flashcards.add(c.id);
+              card.classList.add('completed');
+              if (badge) badge.textContent = '✅';
+              updateStep1Progress();
+              if (isNew && isStep1Complete()) {
+                showToast('🎉 色彩實驗室全部聽完囉！現在可以進入第 2 步！');
+              }
+            },
+            () => {
+              card.classList.remove('speaking');
+              if (badge && !state.step1Done.flashcards.has(c.id)) {
+                badge.textContent = '🔊';
+                showToast('🔊 請等英文發音念完出現 ✅ 再點下一個喔！');
+              }
+            }
+          );
         });
         grid.appendChild(card);
       });
+      updateStep1Progress();
     }
 
     function revealMix(idx, colorId) {
@@ -1645,8 +1989,60 @@
       btn.classList.add('revealed');
       btn.style.backgroundColor = c.hex;
       btn.style.color = c.text;
-      btn.textContent = `${c.en} (${c.zh})`;
-      speakText(`It's ${c.en}!`);
+      btn.textContent = `${c.en} (${c.zh}) 🔊`;
+
+      speakText(
+        `It's ${c.en}!`,
+        () => {
+          const isNew = !state.step1Done.mixReveals.has(idx);
+          state.step1Done.mixReveals.add(idx);
+          btn.textContent = `✅ ${c.en} (${c.zh})`;
+          updateStep1Progress();
+          if (isNew && isStep1Complete()) {
+            showToast('🎉 色彩實驗室全部聽完囉！現在可以進入第 2 步！');
+          }
+        },
+        () => {
+          if (!state.step1Done.mixReveals.has(idx)) {
+            btn.textContent = `${c.en} (${c.zh}) 🔊`;
+            showToast('🔊 請等英文發音念完出現 ✅ 再點下一個喔！');
+          }
+        }
+      );
+    }
+
+    function listenMixSentence(idx, sentenceText) {
+      const btn = document.getElementById(`mix-listen-${idx}`);
+      if (btn) {
+        btn.classList.add('speaking');
+        btn.textContent = '🔊 播放中...';
+      }
+
+      speakText(
+        sentenceText,
+        () => {
+          const isNew = !state.step1Done.mixSentences.has(idx);
+          state.step1Done.mixSentences.add(idx);
+          if (btn) {
+            btn.classList.remove('speaking');
+            btn.classList.add('completed');
+            btn.textContent = '✅ 已聽完';
+          }
+          updateStep1Progress();
+          if (isNew && isStep1Complete()) {
+            showToast('🎉 色彩實驗室全部聽完囉！現在可以進入第 2 步！');
+          }
+        },
+        () => {
+          if (btn) {
+            btn.classList.remove('speaking');
+            btn.textContent = state.step1Done.mixSentences.has(idx) ? '✅ 已聽完' : '🔊 聽句子';
+          }
+          if (!state.step1Done.mixSentences.has(idx)) {
+            showToast('🔊 請等句子念完出現 ✅ 再點下一個喔！');
+          }
+        }
+      );
     }
 
     /* ==========================================================================
@@ -1737,6 +2133,19 @@
       c2.classList.toggle('done', pass2);
       c2.firstElementChild.textContent = pass2 ? '✅' : '⬜';
       c2Text.textContent = `保留白色格子 (目前 ${whiteCount} 格)`;
+
+      const bothPass = pass1 && pass2;
+      state.step2Pass = bothPass;
+
+      const step2NextBtn = document.getElementById('btn-step2-next');
+      if (step2NextBtn) {
+        step2NextBtn.disabled = !bothPass;
+        step2NextBtn.textContent = bothPass
+          ? '下一步：英語錄音室 ➔'
+          : '🔒 完成左側兩項挑戰檢核即可下一步';
+      }
+
+      updateStepLocks();
     }
 
     function applyInspiration() {
@@ -1894,6 +2303,10 @@
         state.recSeconds = 0;
         state.audioBlob = null;
         state.videoBlob = null;
+        if (state.videoUrl) {
+          URL.revokeObjectURL(state.videoUrl);
+          state.videoUrl = null;
+        }
 
         // Auto-pause Christmas BGM so student's English recording stays crystal clear
         if (musicEngine.isPlaying) {
@@ -1904,15 +2317,31 @@
           musicEngine.pausedForRecording = false;
         }
 
+        // Setup live mic audio analyser for real-time canvas waveform bars
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            state.recAudioCtx = new AudioCtx();
+            const source = state.recAudioCtx.createMediaStreamSource(stream);
+            state.analyser = state.recAudioCtx.createAnalyser();
+            state.analyser.fftSize = 64;
+            source.connect(state.analyser);
+            state.audioDataArray = new Uint8Array(state.analyser.frequencyBinCount);
+          }
+        } catch (anaErr) {
+          state.analyser = null;
+        }
+
         document.getElementById('btn-start-rec').disabled = true;
         document.getElementById('btn-stop-rec').disabled = false;
         document.getElementById('rec-dot').classList.add('recording');
         document.getElementById('rec-timer-text').textContent = formatTime(0);
+        document.getElementById('video-playback-wrap').style.display = 'none';
         document.getElementById('audio-playback-wrap').style.display = 'none';
         setRecStatus('success', '🎙️ 錄音中！請大聲念出上方的英語句子，念完按「停止錄音」。');
 
-        // 1) Start standalone audio recorder (reliable backup)
-        const audioMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', '']
+        // 1) Start standalone audio recorder (reliable backup with 250ms timeslice)
+        const audioMime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', '']
           .find(m => m === '' || (window.MediaRecorder && MediaRecorder.isTypeSupported(m)));
         state.audioExt = audioMime.includes('mp4') ? 'm4a' : 'webm';
         const audioChunks = [];
@@ -1924,16 +2353,20 @@
           if (e.data && e.data.size > 0) audioChunks.push(e.data);
         };
         state.audioRecorder.onstop = () => {
-          state.audioBlob = new Blob(audioChunks, { type: state.audioRecorder.mimeType || 'audio/webm' });
+          if (audioChunks.length === 0) return;
+          const blob = new Blob(audioChunks, { type: state.audioRecorder.mimeType || 'audio/webm' });
+          if (blob.size <= 0) return;
+          state.audioBlob = blob;
           if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
           state.audioUrl = URL.createObjectURL(state.audioBlob);
           const player = document.getElementById('audio-player');
           player.src = state.audioUrl;
           document.getElementById('audio-playback-wrap').style.display = 'block';
+          updateDownloadButtons();
         };
-        state.audioRecorder.start();
+        state.audioRecorder.start(250);
 
-        // 2) Start animated Canvas + Audio combined Video Recorder (Talking Art Card!)
+        // 2) Start continuous 24fps Canvas + Audio combined Video Recorder (MP4 prioritized!)
         const canvas = document.getElementById('export-canvas');
         drawArtCardToCanvas(canvas, 0, true);
 
@@ -1948,33 +2381,70 @@
 
         if (typeof canvas.captureStream === 'function') {
           try {
-            const canvasStream = canvas.captureStream(15);
+            const canvasStream = canvas.captureStream(24);
             const combinedStream = new MediaStream([
               ...canvasStream.getVideoTracks(),
               ...stream.getAudioTracks()
             ]);
 
-            const videoMime = [
-              'video/webm;codecs=vp9,opus',
-              'video/webm;codecs=vp8,opus',
-              'video/webm',
-              'video/mp4'
-            ].find(m => MediaRecorder.isTypeSupported(m)) || '';
+            const fmt = detectBestVideoFormat();
+            state.videoExt = fmt.ext;
+            state.videoMimeType = fmt.mime;
 
-            state.videoExt = videoMime.includes('mp4') ? 'mp4' : 'webm';
+            const recorderOptions = {
+              videoBitsPerSecond: 2500000,
+              audioBitsPerSecond: 128000
+            };
+            if (fmt.mime) {
+              recorderOptions.mimeType = fmt.mime;
+            }
+
+            try {
+              state.videoRecorder = new MediaRecorder(combinedStream, recorderOptions);
+            } catch (optErr) {
+              state.videoRecorder = fmt.mime
+                ? new MediaRecorder(combinedStream, { mimeType: fmt.mime })
+                : new MediaRecorder(combinedStream);
+            }
+
             const videoChunks = [];
-            state.videoRecorder = videoMime
-              ? new MediaRecorder(combinedStream, { mimeType: videoMime })
-              : new MediaRecorder(combinedStream);
-
             state.videoRecorder.ondataavailable = e => {
               if (e.data && e.data.size > 0) videoChunks.push(e.data);
             };
             state.videoRecorder.onstop = () => {
-              state.videoBlob = new Blob(videoChunks, { type: state.videoRecorder.mimeType || 'video/webm' });
+              if (videoChunks.length === 0) {
+                setRecStatus('error', '⚠️ 影片未成功寫入資料（0 KB），請再試一次，或改用下方純語音檔＋PNG 圖卡繳交。');
+                updateDownloadButtons();
+                return;
+              }
+              const finalMime = state.videoRecorder.mimeType || fmt.mime || (fmt.isMp4 ? 'video/mp4' : 'video/webm');
+              const blob = new Blob(videoChunks, { type: finalMime });
+              if (blob.size <= 0) {
+                setRecStatus('error', '⚠️ 影片檔案大小為 0 KB，請重新錄製一次！');
+                updateDownloadButtons();
+                return;
+              }
+
+              state.videoBlob = blob;
+              state.videoExt = finalMime.includes('mp4') ? 'mp4' : 'webm';
+              if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
+              state.videoUrl = URL.createObjectURL(blob);
+
+              const studioVid = document.getElementById('studio-video-player');
+              const exportVid = document.getElementById('export-video-player');
+              studioVid.src = state.videoUrl;
+              exportVid.src = state.videoUrl;
+              document.getElementById('video-playback-wrap').style.display = 'block';
+
+              const extUpper = state.videoExt.toUpperCase();
+              setRecStatus(
+                'success',
+                `✅ 錄影完成！已產生 <b>${extUpper} 有聲畫卡影片（${formatFileSize(blob.size)}）</b>，請先按下方播放鍵確認畫面與聲音，再點「下一步：下載交作業」！`
+              );
               updateDownloadButtons();
             };
-            state.videoRecorder.start();
+            // Pass 250ms timeslice so chunks flush continuously and never produce 0 KB files
+            state.videoRecorder.start(250);
           } catch (vidErr) {
             console.warn('Combined video recording not supported on this device:', vidErr);
           }
@@ -2007,6 +2477,11 @@
       if (state.videoRecorder && state.videoRecorder.state !== 'inactive') {
         state.videoRecorder.stop();
       }
+      if (state.recAudioCtx) {
+        state.recAudioCtx.close().catch(() => {});
+        state.recAudioCtx = null;
+        state.analyser = null;
+      }
       if (state.mediaStream) {
         state.mediaStream.getTracks().forEach(t => t.stop());
         state.mediaStream = null;
@@ -2015,7 +2490,7 @@
       document.getElementById('btn-start-rec').disabled = false;
       document.getElementById('btn-stop-rec').disabled = true;
       document.getElementById('rec-dot').classList.remove('recording');
-      setRecStatus('success', '✅ 錄音完成！你可以先按下方播放鍵聽聽看，滿意就點「下一步：下載交作業」吧！');
+      setRecStatus('success', '⏳ 正在打包你的有聲畫卡影片，請稍候 1 秒...');
       updateDownloadButtons();
 
       // Resume Christmas BGM if it was playing prior to recording
@@ -2037,49 +2512,94 @@
       ctx.fillStyle = '#FAF8F2';
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Mondrian decorative outer border stripes
+      // 2. Mondrian decorative outer border stripes (top & bottom)
       const stripeColors = ['#E53935', '#FFFFFF', '#1E88E5', '#FDD835', '#43A047', '#F06292'];
       const segW = W / stripeColors.length;
       stripeColors.forEach((hex, i) => {
         ctx.fillStyle = hex;
-        ctx.fillRect(i * segW, 0, segW, 20);
+        ctx.fillRect(i * segW, 0, segW, 18);
+        ctx.fillRect(i * segW, H - 18, segW, 18);
         ctx.strokeStyle = '#1A1A1A';
         ctx.lineWidth = 4;
-        ctx.strokeRect(i * segW, 0, segW, 20);
+        ctx.strokeRect(i * segW, 0, segW, 18);
+        ctx.strokeRect(i * segW, H - 18, segW, 18);
       });
 
-      // Outer black frame
-      ctx.strokeStyle = '#1A1A1A';
-      ctx.lineWidth = 8;
-      ctx.strokeRect(18, 34, W - 36, H - 52);
+      // 3. Left Side: White Gallery Frame & 28 Mondrian Tree Blocks
+      const frameX = 56;
+      const frameY = 52;
+      const frameW = 468;
+      const frameH = 616;
 
-      // 3. Left Card: Mondrian Christmas Tree
+      // Hard Mondrian frame shadow
+      ctx.fillStyle = '#1A1A1A';
+      ctx.fillRect(frameX + 8, frameY + 8, frameW, frameH);
+      // White gallery mat
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(48, 64, 480, 592);
+      ctx.fillRect(frameX, frameY, frameW, frameH);
+      ctx.strokeStyle = '#1A1A1A';
       ctx.lineWidth = 5;
-      ctx.strokeRect(48, 64, 480, 592);
+      ctx.strokeRect(frameX, frameY, frameW, frameH);
 
-      // Draw 28 Mondrian blocks scaled neatly inside left box
-      const scale = 1.05;
-      const offsetX = 56;
-      const offsetY = 92;
+      // Draw all 28 Mondrian Christmas Tree blocks centered inside the frame
+      const scale = 1.04;
+      const offsetX = frameX + (frameW - 440 * scale) / 2;
+      const offsetY = frameY + (frameH - 500 * scale) / 2 - 8;
+
       TREE_BLOCKS.forEach((b, i) => {
-        ctx.fillStyle = COLOR_MAP[state.blockColors[i]].hex;
-        ctx.fillRect(offsetX + b.x * scale, offsetY + b.y * scale, b.w * scale, b.h * scale);
+        const colorObj = COLOR_MAP[state.blockColors[i]] || COLOR_MAP.white;
+        const bx = offsetX + b.x * scale;
+        const by = offsetY + b.y * scale;
+        const bw = b.w * scale;
+        const bh = b.h * scale;
+        ctx.fillStyle = colorObj.hex;
+        ctx.fillRect(bx, by, bw, bh);
         ctx.strokeStyle = '#1A1A1A';
         ctx.lineWidth = 5;
-        ctx.strokeRect(offsetX + b.x * scale, offsetY + b.y * scale, b.w * scale, b.h * scale);
+        ctx.strokeRect(bx, by, bw, bh);
       });
 
-      // Gentle sparkle when recording video
+      // Small gallery caption at bottom of left frame
+      ctx.fillStyle = '#5A5A5A';
+      ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Mondrian Christmas Art Studio', frameX + frameW / 2, frameY + frameH - 22);
+      ctx.textAlign = 'left';
+
+      // Gentle sparkle, tree-top glow & snowflakes when recording video
       if (isAnimated) {
-        const pulse = 0.6 + 0.4 * Math.sin(elapsedSec * 5);
+        const pulse = 0.55 + 0.45 * Math.sin(elapsedSec * 5.5);
         ctx.save();
+        const glowX = offsetX + 220 * scale;
+        const glowY = offsetY + 34 * scale;
+        const grad = ctx.createRadialGradient(glowX, glowY, 4, glowX, glowY, 44);
+        grad.addColorStop(0, `rgba(253, 216, 53, ${0.75 * pulse})`);
+        grad.addColorStop(1, 'rgba(253, 216, 53, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(glowX, glowY, 44, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.globalAlpha = pulse;
         ctx.fillStyle = '#FDD835';
         ctx.font = 'bold 34px sans-serif';
         ctx.fillText('✨', 95, 130);
         ctx.fillText('✨', 450, 170);
+        ctx.restore();
+
+        // Gentle falling snowflakes across the canvas (guarantees continuous live frames)
+        ctx.save();
+        SNOWFLAKES.forEach(s => {
+          const sy = (s.y + elapsedSec * s.speed) % H;
+          const sx = (s.x + Math.sin(elapsedSec * 1.5 + s.y) * s.drift + W) % W;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.strokeStyle = 'rgba(30, 136, 229, 0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
         ctx.restore();
       }
 
@@ -2091,64 +2611,119 @@
 
       // Top badge
       ctx.fillStyle = '#1A1A1A';
-      ctx.fillRect(rightX, 64, 310, 40);
+      ctx.fillRect(rightX, 54, 310, 38);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
-      ctx.fillText('GRADE 3 ENGLISH • COLORS', rightX + 18, 91);
+      ctx.font = 'bold 19px "Noto Sans TC", sans-serif';
+      ctx.fillText('GRADE 3 ENGLISH • COLORS', rightX + 18, 80);
 
       // Main Title
       ctx.fillStyle = '#1A1A1A';
       ctx.font = '900 44px "Noto Sans TC", sans-serif';
-      ctx.fillText('My Mondrian', rightX, 160);
+      ctx.fillText('My Mondrian', rightX, 146);
       ctx.fillStyle = '#E53935';
-      ctx.fillText('Christmas Tree', rightX, 212);
+      ctx.fillText('Christmas Tree', rightX, 196);
 
       // Student Info Pill
       ctx.fillStyle = '#FDD835';
-      ctx.fillRect(rightX, 236, 650, 56);
+      ctx.fillRect(rightX, 218, 650, 52);
       ctx.strokeStyle = '#1A1A1A';
       ctx.lineWidth = 4;
-      ctx.strokeRect(rightX, 236, 650, 56);
+      ctx.strokeRect(rightX, 218, 650, 52);
       ctx.fillStyle = '#1A1A1A';
-      ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
-      ctx.fillText(`Artist: ${sClass}   No. ${sNo}   ${sName}`, rightX + 20, 273);
+      ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+      ctx.fillText(`🧑‍🎨 ${sClass}   |   No. ${sNo}   |   ${sName}`, rightX + 20, 253);
 
-      // 3 English Q&A Cards
-      state.qaColors.forEach((colId, idx) => {
-        const y = 320 + idx * 100;
-        const cObj = COLOR_MAP[colId];
+      // Opening sentence
+      ctx.fillStyle = '#333333';
+      ctx.font = 'bold 23px "Noto Sans TC", sans-serif';
+      ctx.fillText('👋 Hello! Look at my Christmas tree.', rightX, 308);
 
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(rightX, y, 650, 82);
-        ctx.strokeStyle = '#1A1A1A';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(rightX, y, 650, 82);
+      // 3 English Q&A Sentence Cards
+      state.qaColors.forEach((colorId, idx) => {
+        const cObj = COLOR_MAP[colorId] || COLOR_MAP.red;
+        const rowY = 328 + idx * 88;
+        const rowH = 74;
 
-        // Color square indicator
-        ctx.fillStyle = cObj.hex;
-        ctx.fillRect(rightX + 16, y + 15, 52, 52);
-        ctx.strokeRect(rightX + 16, y + 15, 52, 52);
-
-        // Sentence text
+        // Card shadow & white surface
         ctx.fillStyle = '#1A1A1A';
-        ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
-        ctx.fillText(`Q: What color is it?`, rightX + 88, y + 36);
-        ctx.font = '900 28px "Noto Sans TC", sans-serif';
-        ctx.fillText(`A: It's ${cObj.en}.`, rightX + 88, y + 68);
+        ctx.fillRect(rightX + 4, rowY + 4, 650, rowH);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(rightX, rowY, 650, rowH);
+        ctx.strokeStyle = '#1A1A1A';
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(rightX, rowY, 650, rowH);
+
+        // Question line
+        ctx.fillStyle = '#5A5A5A';
+        ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+        ctx.fillText(`(${idx + 1}) Q: What color is it?`, rightX + 18, rowY + 28);
+
+        // Answer line with colored English word badge
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = '900 24px "Noto Sans TC", sans-serif';
+        ctx.fillText("A: It's", rightX + 18, rowY + 60);
+
+        const pillX = rightX + 102;
+        const pillY = rowY + 36;
+        const pillW = 132;
+        const pillH = 30;
+        ctx.fillStyle = cObj.hex;
+        ctx.fillRect(pillX, pillY, pillW, pillH);
+        ctx.strokeStyle = '#1A1A1A';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(pillX, pillY, pillW, pillH);
+
+        ctx.fillStyle = cObj.text;
+        ctx.font = '900 21px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(cObj.en, pillX + pillW / 2, pillY + 22);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = '900 24px "Noto Sans TC", sans-serif';
+        ctx.fillText('.', pillX + pillW + 6, rowY + 60);
+
+        // Mondrian swatch square on right end of card
+        ctx.fillStyle = cObj.hex;
+        ctx.fillRect(rightX + 584, rowY + 13, 48, 48);
+        ctx.strokeStyle = '#1A1A1A';
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(rightX + 584, rowY + 13, 48, 48);
       });
 
-      // Animated soundwave bars during video recording
+      // Closing sentence
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = '900 28px "Noto Sans TC", sans-serif';
+      ctx.fillText('🌟 Thank you!', rightX, 640);
+
+      // Animated live waveform bars & timer during video recording
       if (isAnimated) {
-        const waveX = rightX + 520;
-        const waveY = 636;
+        let levels = null;
+        if (state.analyser && state.audioDataArray) {
+          state.analyser.getByteFrequencyData(state.audioDataArray);
+          levels = state.audioDataArray;
+        }
+        const waveX = rightX + 410;
+        const waveY = 646;
         for (let i = 0; i < 6; i++) {
-          const h = 10 + Math.abs(Math.sin(elapsedSec * 7 + i * 0.9)) * 22;
+          const liveAmp = levels ? (levels[i * 2 + 1] / 255) * 32 : Math.abs(Math.sin(elapsedSec * 7 + i * 0.9)) * 24;
+          const h = 8 + Math.max(liveAmp, 4);
           ctx.fillStyle = stripeColors[i];
-          ctx.fillRect(waveX + i * 20, waveY - h, 12, h);
+          ctx.fillRect(waveX + i * 18, waveY - h, 12, h);
           ctx.strokeStyle = '#1A1A1A';
           ctx.lineWidth = 2;
-          ctx.strokeRect(waveX + i * 20, waveY - h, 12, h);
+          ctx.strokeRect(waveX + i * 18, waveY - h, 12, h);
         }
+
+        // Live recording timer badge
+        const secStr = String(Math.floor(elapsedSec)).padStart(2, '0');
+        ctx.fillStyle = '#E53935';
+        ctx.beginPath();
+        ctx.arc(rightX + 544, 634, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = '900 22px "Noto Sans TC", sans-serif';
+        ctx.fillText(`00:${secStr}`, rightX + 558, 642);
       }
     }
 
@@ -2161,23 +2736,33 @@
 
     function updateDownloadButtons() {
       const btnVid = document.getElementById('btn-dl-video');
+      const titleVid = document.getElementById('dl-video-title');
       const subVid = document.getElementById('dl-video-sub');
       const btnAud = document.getElementById('btn-dl-audio');
       const subAud = document.getElementById('dl-audio-sub');
+      const exportVidWrap = document.getElementById('export-video-wrap');
+      const exportImg = document.getElementById('export-preview-img');
 
-      if (state.videoBlob) {
+      if (state.videoBlob && state.videoBlob.size > 0) {
+        const extUpper = state.videoExt.toUpperCase();
         btnVid.disabled = false;
-        subVid.textContent = '推薦交這一個檔！(畫面＋英語錄音)';
+        titleVid.textContent = `🎬 下載有聲畫卡影片 (.${state.videoExt})`;
+        subVid.textContent = `推薦交這一個檔！${extUpper} 格式 • ${formatFileSize(state.videoBlob.size)}`;
+        if (exportVidWrap) exportVidWrap.style.display = 'block';
+        if (exportImg) exportImg.style.display = 'none';
       } else {
         btnVid.disabled = true;
+        titleVid.textContent = '🎬 下載有聲畫卡影片';
         subVid.textContent = state.audioBlob
           ? '此裝置僅支援分開下載圖卡＋錄音檔'
           : '請先在第 3 步錄音即可解鎖！';
+        if (exportVidWrap) exportVidWrap.style.display = 'none';
+        if (exportImg) exportImg.style.display = 'block';
       }
 
-      if (state.audioBlob) {
+      if (state.audioBlob && state.audioBlob.size > 0) {
         btnAud.disabled = false;
-        subAud.textContent = '點擊下載剛剛錄好的英語發音';
+        subAud.textContent = `點擊下載英語發音 (.${state.audioExt} • ${formatFileSize(state.audioBlob.size)})`;
       } else {
         btnAud.disabled = true;
         subAud.textContent = '尚未錄音（可回第 3 步錄製）';
@@ -2229,9 +2814,11 @@
     window.addEventListener('DOMContentLoaded', () => {
       initStep1();
       initPalette();
+      initVideoFormatBadge();
       renderTreeSVG('paint-tree-svg', true);
       updateChecklist();
       renderQARows();
+      updateStepLocks();
     });
   </script>
 </body>
