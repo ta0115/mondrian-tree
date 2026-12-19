@@ -763,13 +763,33 @@
       font-size: 1.02rem;
     }
 
+    .inline-name-input {
+      width: 118px;
+      padding: 2px 8px;
+      margin: 0 4px;
+      border: none;
+      border-bottom: 3px solid var(--ink);
+      background: #FFF3C4;
+      border-radius: 6px 6px 0 0;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .inline-name-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-bottom-color: var(--blue);
+    }
+
     .qa-row {
       padding: 12px 14px;
       background: #FFFFFF;
-      border: 3px solid var(--ink);
+      border: 2.5px solid var(--ink);
       border-radius: 14px;
       margin-bottom: 10px;
-      box-shadow: 2px 2px 0 var(--ink);
     }
 
     .qa-top {
@@ -777,159 +797,176 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .qa-text {
-      font-size: 1.05rem;
-      font-weight: 900;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      min-height: 36px;
+      border-radius: 10px;
     }
 
     .color-pill-picker {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      align-items: center;
     }
 
     .mini-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
+      padding: 5px 12px;
       border: 2.5px solid var(--ink);
+      border-radius: 999px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 900;
       cursor: pointer;
-      transition: transform 0.1s ease;
+      opacity: 0.72;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .mini-pill:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
     }
 
     .mini-pill.selected {
-      box-shadow: 0 0 0 3px var(--ink);
-      transform: scale(1.06);
+      opacity: 1;
+      box-shadow: 0 0 0 2.5px var(--ink);
+      transform: scale(1.05);
     }
 
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.88rem;
-      min-height: 36px;
-      border-radius: 10px;
-    }
-
-    /* Recorder Box */
     .recorder-box {
-      background: #FFF9E6;
-      border: var(--border-w) solid var(--ink);
+      margin-top: 14px;
+      padding: 16px;
+      background: #FFFDF7;
+      border: 3px solid var(--ink);
       border-radius: 16px;
-      padding: 18px;
-      margin-top: 16px;
+    }
+
+    .format-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .format-badge.fallback {
+      border-color: var(--blue);
+      background: #E3F2FD;
+      color: #0D47A1;
     }
 
     .recorder-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
     }
 
     .rec-timer {
-      font-size: 1.25rem;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      background: var(--white);
-      border: 2.5px solid var(--ink);
-      padding: 8px 14px;
-      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      padding: 8px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-left: auto;
     }
 
     .rec-dot {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #BDBDBD;
+      border: 2px solid var(--ink);
     }
 
     .rec-dot.recording {
       background: var(--red);
-      animation: pulseRec 1s infinite;
+      animation: recPulse 1s ease-in-out infinite;
     }
 
-    @keyframes pulseRec {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(1.25); }
+    @keyframes recPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.55; }
     }
 
     .status-banner {
+      display: none;
+      margin-top: 12px;
       padding: 12px 14px;
       border-radius: 12px;
       border: 2.5px solid var(--ink);
       font-size: 0.92rem;
       font-weight: 700;
-      margin-top: 10px;
-      display: none;
+      line-height: 1.6;
     }
 
-    .status-banner.show { display: block; }
-    .status-banner.error { background: #FFEBEE; color: #B71C1C; }
-    .status-banner.success { background: #E8F5E9; color: #1B5E20; }
-
-    audio {
-      width: 100%;
-      margin-top: 10px;
-      border-radius: 999px;
+    .status-banner.show {
+      display: block;
     }
 
-    .format-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 2.5px solid var(--ink);
+    .status-banner.success {
       background: #E8F5E9;
+      border-color: var(--green);
       color: #1B5E20;
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin-bottom: 12px;
     }
 
-    .format-badge.fallback {
-      background: #FFF3E0;
-      color: #E65100;
+    .status-banner.error {
+      background: #FFEBEE;
+      border-color: var(--red);
+      color: #B71C1C;
     }
 
     .video-preview-box {
       margin-top: 12px;
       padding: 12px;
-      background: var(--white);
-      border: 3px solid var(--ink);
+      background: #F4F1E8;
+      border: 2.5px solid var(--ink);
       border-radius: 14px;
     }
 
     .video-preview-box video {
       width: 100%;
-      max-width: 720px;
-      display: block;
-      margin: 8px auto 0;
+      max-height: 320px;
+      margin-top: 8px;
+      border: 3px solid var(--ink);
       border-radius: 10px;
-      border: 2.5px solid var(--ink);
-      background: #000;
+      background: #000000;
+      display: block;
+    }
+
+    #audio-playback-wrap audio {
+      width: 100%;
+      margin-top: 6px;
     }
 
     /* ==========================================================================
        7. STEP 4: EXPORT & GOOGLE CLASSROOM GUIDE
        ========================================================================== */
     .export-preview-wrap {
-      background: #EFECE4;
-      border: var(--border-w) solid var(--ink);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 18px;
       text-align: center;
+      padding: 14px;
+      background: #F4F1E8;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      margin-bottom: 18px;
     }
 
     .export-preview-img {
@@ -938,27 +975,22 @@
       height: auto;
       border: 3px solid var(--ink);
       border-radius: 10px;
-      display: block;
-      margin: 0 auto;
-      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      display: inline-block;
     }
 
     .download-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .download-card-btn {
-      display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      padding: 16px 14px;
       text-align: center;
-      gap: 6px;
-      padding: 18px 14px;
-      min-height: 112px;
+      line-height: 1.4;
     }
 
     .download-card-btn small {
@@ -968,64 +1000,61 @@
     }
 
     .classroom-guide {
-      background: #E3F2FD;
-      border: var(--border-w) solid var(--ink);
+      padding: 16px 18px;
+      background: #FFFDF7;
+      border: 3px solid var(--ink);
       border-radius: 16px;
-      padding: 18px 20px;
     }
 
     .classroom-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
       margin-top: 12px;
     }
 
     .guide-step {
-      background: var(--white);
+      padding: 12px;
+      background: #F4F1E8;
       border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 14px;
-      font-weight: 700;
-      font-size: 0.95rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
-    .guide-step strong {
-      display: inline-block;
-      background: var(--yellow);
-      border: 2px solid var(--ink);
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      font-size: 0.85rem;
-    }
-
-    /* Toast Message */
+    /* ==========================================================================
+       8. TOAST & RESPONSIVE BREAKPOINTS
+       ========================================================================== */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
+      transform: translateX(-50%) translateY(20px);
       background: var(--ink);
       color: var(--white);
       padding: 12px 22px;
       border-radius: 999px;
-      font-weight: 800;
+      border: 3px solid var(--yellow);
       font-size: 0.95rem;
-      z-index: 999;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
       opacity: 0;
-      transition: all 0.25s ease;
       pointer-events: none;
-    }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9999;
+      max-width: 92vw;
+      text-align: center;
     }
 
-    /* ==========================================================================
-       8. RESPONSIVE BREAKPOINTS (IPAD & MOBILE)
-       ========================================================================== */
-    @media (max-width: 900px) {
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .paint-layout,
       .studio-layout {
         grid-template-columns: 1fr;
@@ -1034,18 +1063,22 @@
       .classroom-steps {
         grid-template-columns: 1fr;
       }
+      .rec-timer {
+        margin-left: 0;
+      }
     }
 
-    @media (max-width: 640px) {
-      .stepper {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (max-width: 560px) {
       .flashcard-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .step-btn {
-        font-size: 0.88rem;
-        padding: 10px 8px;
+      .step-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .music-bar {
+        width: 100%;
+        justify-content: space-between;
       }
     }
   </style>
@@ -1057,7 +1090,7 @@
   </div>
 
   <div class="app-container">
-    <!-- Header -->
+    <!-- App Header & Christmas BGM Control -->
     <header class="app-header">
       <div class="brand-title">
         <div class="brand-logo" aria-hidden="true">
@@ -1065,187 +1098,208 @@
         </div>
         <div class="brand-text">
           <h1>小小蒙德里安：色彩英語互動工坊</h1>
-          <p>Digital Mondrian Christmas Tree • What color is it? It's ___.</p>
+          <p>Digital Mondrian Christmas Tree • Grade 3 English</p>
         </div>
       </div>
+
       <div class="header-actions">
         <div class="music-bar" aria-label="耶誕輕音樂控制列">
-          <button id="btn-music-toggle" class="music-toggle-btn" onclick="toggleChristmasMusic()" title="開啟或關閉耶誕輕音樂">
-            <span class="music-note-icon">🎵</span>
+          <button id="btn-music-toggle" class="music-toggle-btn" onclick="toggleChristmasMusic()">
+            <span class="music-note-icon" aria-hidden="true">🎵</span>
             <span id="music-toggle-label">耶誕輕音樂：關</span>
           </button>
-          <button id="btn-music-next" class="music-next-btn" onclick="nextChristmasSong()" title="切換下一首耶誕曲目">
-            ⏭️ <span id="music-song-name">Jingle Bells</span>
+          <button class="music-next-btn" onclick="nextChristmasSong()" title="切換下一首耶誕樂曲">
+            ⏭ <span id="music-song-name">Jingle Bells</span>
           </button>
-          <input id="music-volume" class="music-vol" type="range" min="0" max="100" value="35" aria-label="背景音樂音量" oninput="setMusicVolume(this.value)" />
+          <input
+            type="range"
+            class="music-vol"
+            min="0"
+            max="100"
+            value="35"
+            aria-label="背景音樂音量"
+            oninput="setMusicVolume(this.value)"
+          />
         </div>
-        <div class="badge-pill">國小三年級英語 • Unit 4 Colors</div>
+        <span class="badge-pill">What color is it?</span>
       </div>
     </header>
 
-    <!-- 4-Step Navigation -->
+    <!-- 4-Step Navigation Bar -->
     <nav class="stepper" aria-label="課程步驟導覽">
       <button class="step-btn active" data-step="1" onclick="goToStep(1)">
-        <span class="step-num">1</span> 色彩實驗室
+        <span class="step-num">1</span>
+        <span>色彩實驗室</span>
       </button>
       <button class="step-btn locked" data-step="2" onclick="goToStep(2)">
-        <span class="step-num">2</span> 畫出聖誕樹 <span class="step-lock" id="lock-step-2">🔒</span>
+        <span class="step-num">2</span>
+        <span>畫出聖誕樹</span>
+        <span id="lock-step-2" class="step-lock" aria-hidden="true">🔒</span>
       </button>
       <button class="step-btn locked" data-step="3" onclick="goToStep(3)">
-        <span class="step-num">3</span> 英語錄音室 <span class="step-lock" id="lock-step-3">🔒</span>
+        <span class="step-num">3</span>
+        <span>英語錄音室</span>
+        <span id="lock-step-3" class="step-lock" aria-hidden="true">🔒</span>
       </button>
       <button class="step-btn locked" data-step="4" onclick="goToStep(4)">
-        <span class="step-num">4</span> 下載交作業 <span class="step-lock" id="lock-step-4">🔒</span>
+        <span class="step-num">4</span>
+        <span>下載交作業</span>
+        <span id="lock-step-4" class="step-lock" aria-hidden="true">🔒</span>
       </button>
     </nav>
 
     <!-- ========================================================================
-         STEP 1: 色彩實驗室 (Learn & Mix)
+         STEP 1: 色彩實驗室 (Flashcards & Color Mixing Lab)
          ======================================================================== -->
     <section id="step-1" class="panel-section active">
       <div class="card">
-        <h2 class="section-title">🎨 認識 6 個顏色單字（點一點，聽發音！）</h2>
-        <p class="section-sub">點擊下方的色塊卡片，跟著念出單字和句子：<strong>What color is it? It's ___.</strong></p>
-        <div class="flashcard-grid" id="flashcard-grid"></div>
+        <h2 class="section-title">🌈 1. 六個顏色單字卡（點卡片聽發音）</h2>
+        <p class="section-sub">請逐一點擊下方 6 張顏色單字卡，等英文念完出現 ✅ 才算完成喔！</p>
+        <div id="flashcard-grid" class="flashcard-grid"></div>
       </div>
 
       <div class="card">
-        <h2 class="section-title">🧪 色彩魔法實驗室 (Color Magic Lab)</h2>
-        <p class="section-sub">蒙德里安最喜歡紅、黃、藍三原色！點點看問號，把三原色變成另外三個顏色吧！</p>
+        <h2 class="section-title">🧪 2. 蒙德里安色彩魔法實驗室</h2>
+        <p class="section-sub">蒙德里安最愛用紅、黃、藍三原色！點「點我變色」看看會變出什麼顏色，再點「🔊 聽句子」練習問答！</p>
+
         <div class="mix-list">
           <div class="mix-row">
             <div class="mix-equation">
-              <span class="mix-dot" style="background:#1E88E5;color:#fff;">blue</span>
+              <span class="mix-dot" style="background:var(--blue);color:#FFF;">blue</span>
               <span class="mix-op">+</span>
-              <span class="mix-dot" style="background:#FDD835;color:#1A1A1A;">yellow</span>
+              <span class="mix-dot" style="background:var(--yellow);color:#1A1A1A;">yellow</span>
               <span class="mix-op">=</span>
-              <button class="mix-result" id="mix-0" onclick="revealMix(0, 'green')">點我變色 ❓</button>
+              <button id="mix-0" class="mix-result" onclick="revealMix(0, 'green')">❓ 點我變色</button>
             </div>
-            <button class="btn btn-sm mix-listen-btn" id="mix-listen-0" onclick="listenMixSentence(0, 'What color is it? It\'s green!')">🔊 聽句子</button>
+            <button id="mix-listen-0" class="btn mix-listen-btn" onclick="listenMixSentence(0, 'What color is it? It\'s green.')">🔊 聽句子</button>
           </div>
 
           <div class="mix-row">
             <div class="mix-equation">
-              <span class="mix-dot" style="background:#E53935;color:#fff;">red</span>
+              <span class="mix-dot" style="background:var(--red);color:#FFF;">red</span>
               <span class="mix-op">+</span>
-              <span class="mix-dot" style="background:#1E88E5;color:#fff;">blue</span>
+              <span class="mix-dot" style="background:var(--blue);color:#FFF;">blue</span>
               <span class="mix-op">=</span>
-              <button class="mix-result" id="mix-1" onclick="revealMix(1, 'purple')">點我變色 ❓</button>
+              <button id="mix-1" class="mix-result" onclick="revealMix(1, 'purple')">❓ 點我變色</button>
             </div>
-            <button class="btn btn-sm mix-listen-btn" id="mix-listen-1" onclick="listenMixSentence(1, 'What color is it? It\'s purple!')">🔊 聽句子</button>
+            <button id="mix-listen-1" class="btn mix-listen-btn" onclick="listenMixSentence(1, 'What color is it? It\'s purple.')">🔊 聽句子</button>
           </div>
 
           <div class="mix-row">
             <div class="mix-equation">
-              <span class="mix-dot" style="background:#E53935;color:#fff;">red</span>
+              <span class="mix-dot" style="background:var(--red);color:#FFF;">red</span>
               <span class="mix-op">+</span>
               <span class="mix-dot" style="background:#FFFFFF;color:#1A1A1A;">white</span>
               <span class="mix-op">=</span>
-              <button class="mix-result" id="mix-2" onclick="revealMix(2, 'pink')">點我變色 ❓</button>
+              <button id="mix-2" class="mix-result" onclick="revealMix(2, 'pink')">❓ 點我變色</button>
             </div>
-            <button class="btn btn-sm mix-listen-btn" id="mix-listen-2" onclick="listenMixSentence(2, 'What color is it? It\'s pink!')">🔊 聽句子</button>
+            <button id="mix-listen-2" class="btn mix-listen-btn" onclick="listenMixSentence(2, 'What color is it? It\'s pink.')">🔊 聽句子</button>
           </div>
         </div>
       </div>
 
-      <div class="step1-progress-box" id="step1-progress-box">
-        <div class="step1-progress-title" id="step1-progress-title">🎯 色彩實驗室闖關進度（請點選並聽完所有按鈕即可解鎖下一步）：</div>
+      <div class="step1-progress-box">
+        <p id="step1-progress-title" class="step1-progress-title">🎯 色彩實驗室闖關進度（請點選並聽完所有按鈕即可解鎖下一步）：</p>
         <div class="progress-chip-row">
-          <span class="progress-chip" id="chip-flashcards">⬜ 顏色單字卡發音 (0/6)</span>
-          <span class="progress-chip" id="chip-mix-reveal">⬜ 魔法變色實驗 (0/3)</span>
-          <span class="progress-chip" id="chip-mix-listen">⬜ 聽完變色句子 (0/3)</span>
+          <span id="chip-flashcards" class="progress-chip">⬜ 顏色單字卡發音 (0/6)</span>
+          <span id="chip-mix-reveal" class="progress-chip">⬜ 魔法變色實驗 (0/3)</span>
+          <span id="chip-mix-listen" class="progress-chip">⬜ 聽完變色句子 (0/3)</span>
         </div>
       </div>
 
       <div class="step-footer">
         <div></div>
-        <button class="btn btn-primary" id="btn-step1-next" onclick="goToStep(2)" disabled>🔒 請先完成並聽完所有按鈕 (0/12)</button>
+        <button id="btn-step1-next" class="btn btn-primary" onclick="goToStep(2)" disabled>🔒 請先完成並聽完所有按鈕 (0/12)</button>
       </div>
     </section>
 
     <!-- ========================================================================
-         STEP 2: 畫出聖誕樹 (Paint Your Mondrian Tree)
+         STEP 2: 畫出聖誕樹 (Digital Mondrian Tree Painter)
          ======================================================================== -->
     <section id="step-2" class="panel-section">
       <div class="paint-layout">
-        <!-- Left Toolbar -->
-        <div class="card" style="margin-bottom:0;">
-          <h2 class="section-title">🧑‍🎨 小小藝術家工具箱</h2>
-
+        <!-- Left Tools & Checklist -->
+        <div class="card">
+          <h2 class="section-title">🧑‍🎨 小小藝術家資料</h2>
           <div class="info-grid">
             <div class="input-group">
               <label for="student-class">班級 Class</label>
-              <input id="student-class" type="text" placeholder="例：301" value="3年1班" />
+              <input id="student-class" type="text" placeholder="例如：3年1班" value="3年1班" />
             </div>
             <div class="input-group">
               <label for="student-no">座號 No.</label>
-              <input id="student-no" type="text" placeholder="例：05" value="01" />
+              <input id="student-no" type="text" placeholder="例如：05" value="01" />
             </div>
             <div class="input-group full">
               <label for="student-name">姓名 Name</label>
-              <input id="student-name" type="text" placeholder="請輸入名字" value="小明" />
+              <input id="student-name" type="text" placeholder="請輸入你的名字" />
             </div>
           </div>
 
-          <div style="font-weight:900;font-size:0.95rem;margin-bottom:4px;">選擇顏色（點選方格填色）：</div>
-          <div class="palette-grid" id="palette-grid"></div>
+          <h2 class="section-title" style="margin-top:8px;">🎨 選擇畫筆顏色</h2>
+          <div id="palette-grid" class="palette-grid"></div>
 
           <label class="toggle-row">
-            <span>🔊 點選時念出英文</span>
-            <input type="checkbox" id="speak-on-paint" checked />
+            <span>🔊 塗色時念出英文句子</span>
+            <input id="speak-on-paint" type="checkbox" checked />
           </label>
 
           <div class="action-row">
-            <button class="btn btn-yellow" onclick="applyInspiration()">✨ 隨機靈感</button>
+            <button class="btn btn-yellow" onclick="applyInspiration()">✨ 蒙德里安靈感</button>
             <button class="btn" onclick="clearTree()">🧹 全部重畫</button>
           </div>
 
           <div class="checklist-box">
-            <h3>🏆 蒙德里安挑戰檢核</h3>
-            <div class="check-item" id="check-colors">
+            <h3>✅ 蒙德里安挑戰檢核</h3>
+            <div id="check-colors" class="check-item">
               <span>⬜</span>
               <span id="check-colors-text">使用 5 種以上目標顏色 (0/6)</span>
             </div>
-            <div class="check-item" id="check-white">
+            <div id="check-white" class="check-item">
               <span>⬜</span>
-              <span id="check-white-text">保留白色格子 (蒙德里安留白美感)</span>
+              <span id="check-white-text">保留白色格子 (目前 0 格)</span>
             </div>
           </div>
         </div>
 
-        <!-- Center Tree Canvas -->
+        <!-- Right Interactive SVG Tree -->
         <div class="tree-stage">
-          <div class="tree-hint">👇 點擊聖誕樹上的任何格子，填入你選的顏色！</div>
-          <svg id="paint-tree-svg" class="mondrian-svg" viewBox="0 0 440 500" aria-label="互動蒙德里安聖誕樹"></svg>
+          <div class="tree-hint">👆 先選左邊顏色，再點擊聖誕樹上的方格填色！</div>
+          <svg id="paint-tree-svg" class="mondrian-svg" viewBox="0 0 440 500" role="img" aria-label="蒙德里安互動格子聖誕樹"></svg>
         </div>
       </div>
 
       <div class="step-footer">
         <button class="btn" onclick="goToStep(1)">⬅ 上一步：色彩實驗室</button>
-        <button class="btn btn-primary" id="btn-step2-next" onclick="goToStep(3)" disabled>🔒 完成左側兩項挑戰檢核即可下一步</button>
+        <button id="btn-step2-next" class="btn btn-primary" onclick="goToStep(3)" disabled>🔒 完成左側兩項挑戰檢核即可下一步</button>
       </div>
     </section>
 
     <!-- ========================================================================
-         STEP 3: 英語錄音室 (Sentence Builder & Voice Studio)
+         STEP 3: 英語錄音室 (Sentence Builder & Voice/Video Studio)
          ======================================================================== -->
     <section id="step-3" class="panel-section">
       <div class="studio-layout">
-        <!-- Left Tree Preview -->
-        <div class="card" style="text-align:center;margin-bottom:0;">
-          <h3 style="margin:0 0 10px;font-weight:900;">🎄 我的聖誕樹預覽</h3>
-          <svg id="studio-tree-svg" class="mondrian-svg" viewBox="0 0 440 500" aria-label="聖誕樹預覽"></svg>
+        <!-- Left Mini Tree Preview -->
+        <div class="card" style="text-align:center;">
+          <h2 class="section-title" style="justify-content:center;">🎄 我的蒙德里安聖誕樹</h2>
+          <p class="section-sub" style="margin-bottom:10px;">邊看你的樹，邊念出右邊的英文介紹！</p>
+          <svg id="studio-tree-svg" class="mondrian-svg" viewBox="0 0 440 500" role="img" aria-label="我的蒙德里安聖誕樹作品預覽"></svg>
         </div>
 
         <!-- Right Script & Recorder -->
-        <div class="card" style="margin-bottom:0;">
-          <h2 class="section-title">🎙️ 英語口說腳本與錄音室</h2>
-          <p class="section-sub">先點「聽示範」練習念念看，準備好就可以按下「開始錄音」介紹你的蒙德里安聖誕樹！</p>
+        <div class="card">
+          <h2 class="section-title">🎤 英語介紹小抄與錄音室</h2>
+          <p class="section-sub">先輸入英文名字、挑選 3 個句子顏色並按「聽示範」練習，準備好就按下「開始錄音」！</p>
 
           <!-- Opening Line -->
           <div class="script-line">
-            <span>👋 Hello! Look at my Christmas tree.</span>
-            <button class="btn btn-sm" onclick="speakText('Hello! Look at my Christmas tree.')">聽示範 🔊</button>
+            <span style="line-height:1.9;">
+              👋 Hello! My name is
+              <input id="english-name" type="text" class="inline-name-input" placeholder="____" aria-label="英文名字" />.<br />
+              🎄 Look at my Christmas tree.
+            </span>
+            <button class="btn btn-sm" onclick="speakOpeningLine()">聽示範 🔊</button>
           </div>
 
           <!-- 3 Customizable Q&A Rows -->
@@ -2201,6 +2255,15 @@
       }
     }
 
+    function speakOpeningLine() {
+      const enNameEl = document.getElementById('english-name');
+      const enName = enNameEl ? enNameEl.value.trim() : '';
+      const script = enName
+        ? `Hello! My name is ${enName}. Look at my Christmas tree.`
+        : 'Hello! My name is. Look at my Christmas tree.';
+      speakText(script);
+    }
+
     function renderQARows() {
       const container = document.getElementById('qa-container');
       container.innerHTML = '';
@@ -2625,24 +2688,27 @@
 
       // Student Info Pill
       ctx.fillStyle = '#FDD835';
-      ctx.fillRect(rightX, 218, 650, 52);
+      ctx.fillRect(rightX, 214, 650, 48);
       ctx.strokeStyle = '#1A1A1A';
       ctx.lineWidth = 4;
-      ctx.strokeRect(rightX, 218, 650, 52);
+      ctx.strokeRect(rightX, 214, 650, 48);
       ctx.fillStyle = '#1A1A1A';
-      ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
-      ctx.fillText(`🧑‍🎨 ${sClass}   |   No. ${sNo}   |   ${sName}`, rightX + 20, 253);
-
-      // Opening sentence
-      ctx.fillStyle = '#333333';
       ctx.font = 'bold 23px "Noto Sans TC", sans-serif';
-      ctx.fillText('👋 Hello! Look at my Christmas tree.', rightX, 308);
+      ctx.fillText(`🧑‍🎨 ${sClass}   |   No. ${sNo}   |   ${sName}`, rightX + 20, 246);
+
+      // Opening sentences (with student's English name or blank)
+      const enNameEl = document.getElementById('english-name');
+      const displayEnName = (enNameEl && enNameEl.value.trim()) ? enNameEl.value.trim() : '______';
+      ctx.fillStyle = '#333333';
+      ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
+      ctx.fillText(`👋 Hello! My name is ${displayEnName}.`, rightX, 294);
+      ctx.fillText('🎄 Look at my Christmas tree.', rightX, 322);
 
       // 3 English Q&A Sentence Cards
       state.qaColors.forEach((colorId, idx) => {
         const cObj = COLOR_MAP[colorId] || COLOR_MAP.red;
-        const rowY = 328 + idx * 88;
-        const rowH = 74;
+        const rowY = 338 + idx * 84;
+        const rowH = 72;
 
         // Card shadow & white surface
         ctx.fillStyle = '#1A1A1A';
@@ -2656,17 +2722,17 @@
         // Question line
         ctx.fillStyle = '#5A5A5A';
         ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
-        ctx.fillText(`(${idx + 1}) Q: What color is it?`, rightX + 18, rowY + 28);
+        ctx.fillText(`(${idx + 1}) Q: What color is it?`, rightX + 18, rowY + 26);
 
         // Answer line with colored English word badge
         ctx.fillStyle = '#1A1A1A';
         ctx.font = '900 24px "Noto Sans TC", sans-serif';
-        ctx.fillText("A: It's", rightX + 18, rowY + 60);
+        ctx.fillText("A: It's", rightX + 18, rowY + 58);
 
         const pillX = rightX + 102;
-        const pillY = rowY + 36;
+        const pillY = rowY + 34;
         const pillW = 132;
-        const pillH = 30;
+        const pillH = 29;
         ctx.fillStyle = cObj.hex;
         ctx.fillRect(pillX, pillY, pillW, pillH);
         ctx.strokeStyle = '#1A1A1A';
@@ -2676,19 +2742,19 @@
         ctx.fillStyle = cObj.text;
         ctx.font = '900 21px "Noto Sans TC", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(cObj.en, pillX + pillW / 2, pillY + 22);
+        ctx.fillText(cObj.en, pillX + pillW / 2, pillY + 21);
         ctx.textAlign = 'left';
 
         ctx.fillStyle = '#1A1A1A';
         ctx.font = '900 24px "Noto Sans TC", sans-serif';
-        ctx.fillText('.', pillX + pillW + 6, rowY + 60);
+        ctx.fillText('.', pillX + pillW + 6, rowY + 58);
 
         // Mondrian swatch square on right end of card
         ctx.fillStyle = cObj.hex;
-        ctx.fillRect(rightX + 584, rowY + 13, 48, 48);
+        ctx.fillRect(rightX + 584, rowY + 12, 48, 48);
         ctx.strokeStyle = '#1A1A1A';
         ctx.lineWidth = 3.5;
-        ctx.strokeRect(rightX + 584, rowY + 13, 48, 48);
+        ctx.strokeRect(rightX + 584, rowY + 12, 48, 48);
       });
 
       // Closing sentence
